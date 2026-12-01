@@ -1,0 +1,155 @@
+{
+  "id": "bf603fe5-f5f7-4084-8610-e9f61ef1adc7",
+  "testPlanId": "c4c84a35-02e1-4f2d-80a4-2852c4d4724e",
+  "requirementId": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "suiteName": "PIM — Add Employee and Verify in List",
+  "case": {
+    "id": "bf603fe5-f5f7-4084-8610-e9f61ef1adc7",
+    "title": "Search by name is case-insensitive (add then search with different casing)",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Open login page",
+        "value": "https://hrm.example.com/auth/login"
+      },
+      {
+        "id": "s2",
+        "action": "fill",
+        "targetDescription": "Username input",
+        "locatorHint": "input[name='username']",
+        "value": "Admin"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Password input",
+        "locatorHint": "input[name='password']",
+        "value": "admin123"
+      },
+      {
+        "id": "s4",
+        "action": "tap",
+        "targetDescription": "Login button",
+        "locatorHint": "button[type='submit']"
+      },
+      {
+        "id": "s5",
+        "action": "waitForVisible",
+        "targetDescription": "Main menu - PIM visible",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s6",
+        "action": "tap",
+        "targetDescription": "Main menu - PIM",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s7",
+        "action": "tap",
+        "targetDescription": "PIM submenu - Add Employee",
+        "locatorHint": "a:has-text('Add Employee')"
+      },
+      {
+        "id": "s8",
+        "action": "waitForVisible",
+        "targetDescription": "Add Employee form",
+        "locatorHint": "input[name='firstName']"
+      },
+      {
+        "id": "s9",
+        "action": "fill",
+        "targetDescription": "First Name",
+        "locatorHint": "input[name='firstName']",
+        "value": "CaseTest"
+      },
+      {
+        "id": "s10",
+        "action": "fill",
+        "targetDescription": "Last Name",
+        "locatorHint": "input[name='lastName']",
+        "value": "Person"
+      },
+      {
+        "id": "s11",
+        "action": "tap",
+        "targetDescription": "Save button",
+        "locatorHint": "form button[type='submit']"
+      },
+      {
+        "id": "s12",
+        "action": "waitForVisible",
+        "targetDescription": "Success toast",
+        "locatorHint": ".oxd-toast"
+      },
+      {
+        "id": "s13",
+        "action": "tap",
+        "targetDescription": "Main menu - PIM",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s14",
+        "action": "tap",
+        "targetDescription": "PIM submenu - Employee List",
+        "locatorHint": "a:has-text('Employee List')"
+      },
+      {
+        "id": "s15",
+        "action": "waitForVisible",
+        "targetDescription": "Employee List search panel",
+        "locatorHint": "button:has-text('Search')"
+      },
+      {
+        "id": "s16",
+        "action": "fill",
+        "targetDescription": "Employee Name search input (different casing)",
+        "locatorHint": "input[placeholder='Type for hints...']",
+        "value": "casetest person"
+      },
+      {
+        "id": "s17",
+        "action": "tap",
+        "targetDescription": "Search button",
+        "locatorHint": "button:has-text('Search')"
+      },
+      {
+        "id": "s18",
+        "action": "waitForVisible",
+        "targetDescription": "Results table",
+        "locatorHint": ".oxd-table"
+      },
+      {
+        "id": "s19",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "At least 1 result row",
+        "locatorHint": ".oxd-table-body .oxd-table-card"
+      },
+      {
+        "id": "s20",
+        "action": "assertContainsText",
+        "targetDescription": "Row contains original-cased name",
+        "locatorHint": ".oxd-table-body",
+        "assertion": "CaseTest"
+      },
+      {
+        "id": "s21",
+        "action": "assertContainsText",
+        "targetDescription": "Row contains last name",
+        "locatorHint": ".oxd-table-body",
+        "assertion": "Person"
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

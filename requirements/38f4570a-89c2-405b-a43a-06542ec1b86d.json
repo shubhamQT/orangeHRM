@@ -1,0 +1,6 @@
+{
+  "id": "38f4570a-89c2-405b-a43a-06542ec1b86d",
+  "title": "Login Page — Form fields and primary actions",
+  "content": "The OrangeHRM login page at /web/index.php/auth/login shall render a two-field form with: a Username input (type=text) showing placeholder \"Username\" and a Password input (type=password) showing placeholder \"Password\". A primary Login button with visible text \"Login\" must be present and focusable, and a link with visible text \"Forgot your password?\" appears beneath the button. These elements must be visible on initial page load without user interaction and remain within the viewport at typical desktop resolutions.",
+  "createdAt": "2026-11-30T12:30:35.014Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "a68c0ea9-50d8-4c69-82ab-d992aba4e49e",
+  "title": "Forgot Password — Link and destination",
+  "content": "A link labeled exactly 'Forgot your password?' is present on the login page beneath the form. Clicking this link navigates to the reset request route at /web/index.php/auth/requestPasswordResetCode.",
+  "createdAt": "2026-11-30T12:34:21.228Z"
+}

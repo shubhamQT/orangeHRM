@@ -1,0 +1,6 @@
+{
+  "id": "875bc222-e014-4cba-b11d-c191f9306806",
+  "title": "E2E — PIM: Create Custom Report and Export",
+  "content": "From PIM > Reports, create a new custom report by selecting a report name, choosing display fields, and adding optional criteria/filters. Save, then run the report and verify the results table includes the selected columns. Use the available export/print action to download or print and confirm the output contains the same columns/row count.",
+  "createdAt": "2026-11-30T12:55:07.210Z"
+}

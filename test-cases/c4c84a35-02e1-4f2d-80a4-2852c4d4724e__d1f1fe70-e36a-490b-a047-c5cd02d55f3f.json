@@ -1,0 +1,186 @@
+{
+  "id": "d1f1fe70-e36a-490b-a047-c5cd02d55f3f",
+  "testPlanId": "c4c84a35-02e1-4f2d-80a4-2852c4d4724e",
+  "requirementId": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "suiteName": "PIM — Add Employee and Verify in List",
+  "case": {
+    "id": "d1f1fe70-e36a-490b-a047-c5cd02d55f3f",
+    "title": "Add two employees with same Last Name and verify multiple results appear when searching by last name",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Open login page",
+        "value": "https://hrm.example.com/auth/login"
+      },
+      {
+        "id": "s2",
+        "action": "fill",
+        "targetDescription": "Username input",
+        "locatorHint": "input[name='username']",
+        "value": "Admin"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Password input",
+        "locatorHint": "input[name='password']",
+        "value": "admin123"
+      },
+      {
+        "id": "s4",
+        "action": "tap",
+        "targetDescription": "Login button",
+        "locatorHint": "button[type='submit']"
+      },
+      {
+        "id": "s5",
+        "action": "waitForVisible",
+        "targetDescription": "Main menu - PIM visible",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s6",
+        "action": "tap",
+        "targetDescription": "Main menu - PIM",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s7",
+        "action": "tap",
+        "targetDescription": "PIM submenu - Add Employee",
+        "locatorHint": "a:has-text('Add Employee')"
+      },
+      {
+        "id": "s8",
+        "action": "waitForVisible",
+        "targetDescription": "Add Employee form",
+        "locatorHint": "input[name='firstName']"
+      },
+      {
+        "id": "s9",
+        "action": "fill",
+        "targetDescription": "First Employee - First Name",
+        "locatorHint": "input[name='firstName']",
+        "value": "Alpha"
+      },
+      {
+        "id": "s10",
+        "action": "fill",
+        "targetDescription": "First Employee - Last Name (Shared)",
+        "locatorHint": "input[name='lastName']",
+        "value": "SharedLast"
+      },
+      {
+        "id": "s11",
+        "action": "tap",
+        "targetDescription": "Save button",
+        "locatorHint": "form button[type='submit']"
+      },
+      {
+        "id": "s12",
+        "action": "waitForVisible",
+        "targetDescription": "Success toast",
+        "locatorHint": ".oxd-toast"
+      },
+      {
+        "id": "s13",
+        "action": "tap",
+        "targetDescription": "PIM > Add Employee (again)",
+        "locatorHint": "a:has-text('Add Employee')"
+      },
+      {
+        "id": "s14",
+        "action": "waitForVisible",
+        "targetDescription": "Add Employee form again",
+        "locatorHint": "input[name='firstName']"
+      },
+      {
+        "id": "s15",
+        "action": "fill",
+        "targetDescription": "Second Employee - First Name",
+        "locatorHint": "input[name='firstName']",
+        "value": "Beta"
+      },
+      {
+        "id": "s16",
+        "action": "fill",
+        "targetDescription": "Second Employee - Last Name (Shared)",
+        "locatorHint": "input[name='lastName']",
+        "value": "SharedLast"
+      },
+      {
+        "id": "s17",
+        "action": "tap",
+        "targetDescription": "Save button",
+        "locatorHint": "form button[type='submit']"
+      },
+      {
+        "id": "s18",
+        "action": "waitForVisible",
+        "targetDescription": "Success toast",
+        "locatorHint": ".oxd-toast"
+      },
+      {
+        "id": "s19",
+        "action": "tap",
+        "targetDescription": "PIM > Employee List",
+        "locatorHint": "a:has-text('Employee List')"
+      },
+      {
+        "id": "s20",
+        "action": "waitForVisible",
+        "targetDescription": "Employee List search panel",
+        "locatorHint": "button:has-text('Search')"
+      },
+      {
+        "id": "s21",
+        "action": "fill",
+        "targetDescription": "Employee Name search (by last name only)",
+        "locatorHint": "input[placeholder='Type for hints...']",
+        "value": "SharedLast"
+      },
+      {
+        "id": "s22",
+        "action": "tap",
+        "targetDescription": "Search button",
+        "locatorHint": "button:has-text('Search')"
+      },
+      {
+        "id": "s23",
+        "action": "waitForVisible",
+        "targetDescription": "Results table",
+        "locatorHint": ".oxd-table"
+      },
+      {
+        "id": "s24",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "At least 2 rows with SharedLast",
+        "locatorHint": ".oxd-table-body .oxd-table-card"
+      },
+      {
+        "id": "s25",
+        "action": "assertContainsText",
+        "targetDescription": "Results include Alpha SharedLast",
+        "locatorHint": ".oxd-table-body",
+        "assertion": "Alpha"
+      },
+      {
+        "id": "s26",
+        "action": "assertContainsText",
+        "targetDescription": "Results include Beta SharedLast",
+        "locatorHint": ".oxd-table-body",
+        "assertion": "Beta"
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@regression"
+    ]
+  }
+}

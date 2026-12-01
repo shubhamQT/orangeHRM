@@ -1,0 +1,6 @@
+{
+  "id": "ab3452ba-baba-4911-9514-aaef6aa07611",
+  "title": "E2E — Login to Dashboard and Logout",
+  "content": "Navigate to the OrangeHRM login page and sign in with valid demo credentials (e.g., Admin/admin123 as shown on the page). Verify arrival on the Dashboard (URL contains /dashboard and header reads \"Dashboard\"), and that the left side navigation renders top-level modules. Open the user menu and perform Logout, confirming redirect back to /auth/login and that a new visit to /dashboard requires re-authentication.",
+  "createdAt": "2026-11-30T12:55:07.087Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "516a5719-fe7f-4d6b-9d1b-e0faca6b3706",
+  "title": "E2E — Auth: Forgot Password Request Flow",
+  "content": "From the Login page, click the \"Forgot your password?\" link to navigate to the password reset request screen. Enter a valid username and submit the request. Verify that a confirmation message is displayed indicating a reset link or instruction has been sent, then navigate back to the Login page.",
+  "createdAt": "2026-11-30T12:55:07.225Z"
+}

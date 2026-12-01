@@ -1,0 +1,6 @@
+{
+  "id": "50b32180-4ce9-4e05-b633-ad1e550478f3",
+  "title": "Login Page — Required-field validation",
+  "content": "Submitting the login form with either Username or Password empty shall not attempt authentication and shall display a field-level validation message directly below each empty input. The validation copy reads \"Required\" and is rendered with the .oxd-input-field-error-message style, remaining visible until the field is populated or the form is corrected. The Login button remains enabled, but no navigation occurs and the URL stays at /web/index.php/auth/login.",
+  "createdAt": "2026-11-30T12:30:35.016Z"
+}

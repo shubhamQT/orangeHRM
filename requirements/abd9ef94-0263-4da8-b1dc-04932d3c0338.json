@@ -1,0 +1,6 @@
+{
+  "id": "abd9ef94-0263-4da8-b1dc-04932d3c0338",
+  "title": "E2E — Performance: Create Review and Complete Self-Assessment",
+  "content": "From Performance > Manage Reviews, create a new performance review for an employee by specifying the review period and reviewer(s). Ensure the assigned employee can access the review and complete a self-assessment with ratings/comments. Submit the review and verify the status progresses accordingly (e.g., In Progress to Completed).",
+  "createdAt": "2026-11-30T12:55:07.208Z"
+}

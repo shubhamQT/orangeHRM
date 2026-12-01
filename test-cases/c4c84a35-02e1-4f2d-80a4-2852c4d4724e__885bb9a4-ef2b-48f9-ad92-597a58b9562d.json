@@ -1,0 +1,45 @@
+{
+  "id": "885bb9a4-ef2b-48f9-ad92-597a58b9562d",
+  "testPlanId": "c4c84a35-02e1-4f2d-80a4-2852c4d4724e",
+  "requirementId": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "suiteName": "PIM — Add Employee and Verify in List",
+  "case": {
+    "id": "885bb9a4-ef2b-48f9-ad92-597a58b9562d",
+    "title": "Unauthorised user is redirected to Login when accessing Add Employee directly",
+    "priority": "P1",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Directly open Add Employee URL without login",
+        "value": "https://hrm.example.com/pim/addEmployee"
+      },
+      {
+        "id": "s2",
+        "action": "waitForVisible",
+        "targetDescription": "Login username input visible",
+        "locatorHint": "input[name='username']"
+      },
+      {
+        "id": "s3",
+        "action": "assertVisible",
+        "targetDescription": "Password input visible",
+        "locatorHint": "input[name='password']"
+      },
+      {
+        "id": "s4",
+        "action": "assertVisible",
+        "targetDescription": "Login button visible",
+        "locatorHint": "button[type='submit']"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@regression"
+    ]
+  }
+}

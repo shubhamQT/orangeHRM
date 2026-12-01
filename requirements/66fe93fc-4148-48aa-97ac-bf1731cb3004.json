@@ -1,0 +1,6 @@
+{
+  "id": "66fe93fc-4148-48aa-97ac-bf1731cb3004",
+  "title": "E2E — Directory: Search by Name/Job/Location and Open Profile",
+  "content": "From Directory, search using combinations of Name, Job Title, and Location filters. Verify that the results grid returns matching employees with thumbnail, name, job title, and location. Open one profile card and confirm details align with the employee’s PIM record (e.g., job title and location).",
+  "createdAt": "2026-11-30T12:55:07.207Z"
+}

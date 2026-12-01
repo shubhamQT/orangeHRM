@@ -1,0 +1,105 @@
+{
+  "id": "eb2596d5-df3a-44bc-9c39-eb1cacfd1a65",
+  "testPlanId": "c4c84a35-02e1-4f2d-80a4-2852c4d4724e",
+  "requirementId": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "suiteName": "PIM — Add Employee and Verify in List",
+  "case": {
+    "id": "eb2596d5-df3a-44bc-9c39-eb1cacfd1a65",
+    "title": "Validation errors for whitespace-only First/Last Names on Add Employee",
+    "priority": "P2",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Open login page",
+        "value": "https://hrm.example.com/auth/login"
+      },
+      {
+        "id": "s2",
+        "action": "fill",
+        "targetDescription": "Username input",
+        "locatorHint": "input[name='username']",
+        "value": "Admin"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Password input",
+        "locatorHint": "input[name='password']",
+        "value": "admin123"
+      },
+      {
+        "id": "s4",
+        "action": "tap",
+        "targetDescription": "Login button",
+        "locatorHint": "button[type='submit']"
+      },
+      {
+        "id": "s5",
+        "action": "waitForVisible",
+        "targetDescription": "Main menu - PIM visible",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s6",
+        "action": "tap",
+        "targetDescription": "Main menu - PIM",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s7",
+        "action": "tap",
+        "targetDescription": "PIM submenu - Add Employee",
+        "locatorHint": "a:has-text('Add Employee')"
+      },
+      {
+        "id": "s8",
+        "action": "waitForVisible",
+        "targetDescription": "Add Employee form",
+        "locatorHint": "input[name='firstName']"
+      },
+      {
+        "id": "s9",
+        "action": "fill",
+        "targetDescription": "First Name (spaces only)",
+        "locatorHint": "input[name='firstName']",
+        "value": "   "
+      },
+      {
+        "id": "s10",
+        "action": "fill",
+        "targetDescription": "Last Name (spaces only)",
+        "locatorHint": "input[name='lastName']",
+        "value": "   "
+      },
+      {
+        "id": "s11",
+        "action": "tap",
+        "targetDescription": "Save button",
+        "locatorHint": "form button[type='submit']"
+      },
+      {
+        "id": "s12",
+        "action": "assertContainsText",
+        "targetDescription": "Validation message shown",
+        "locatorHint": "form .oxd-input-field-error-message",
+        "assertion": "Required"
+      },
+      {
+        "id": "s13",
+        "action": "assertHidden",
+        "targetDescription": "Personal Details heading not visible",
+        "locatorHint": "h6:has-text('Personal Details')"
+      }
+    ],
+    "tags": [
+      "@negative",
+      "@edgecase",
+      "@regression"
+    ]
+  }
+}

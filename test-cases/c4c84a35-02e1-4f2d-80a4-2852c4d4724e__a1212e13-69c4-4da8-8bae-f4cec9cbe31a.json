@@ -1,0 +1,211 @@
+{
+  "id": "a1212e13-69c4-4da8-8bae-f4cec9cbe31a",
+  "testPlanId": "c4c84a35-02e1-4f2d-80a4-2852c4d4724e",
+  "requirementId": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "suiteName": "PIM — Add Employee and Verify in List",
+  "case": {
+    "id": "a1212e13-69c4-4da8-8bae-f4cec9cbe31a",
+    "title": "Add employee (First+Last), verify success toast and redirect, then search by full name and verify table columns and row",
+    "priority": "P0",
+    "platforms": [
+      "chrome"
+    ],
+    "preconditions": [],
+    "steps": [
+      {
+        "id": "s1",
+        "action": "openUrl",
+        "targetDescription": "Open login page",
+        "value": "https://hrm.example.com/auth/login"
+      },
+      {
+        "id": "s2",
+        "action": "fill",
+        "targetDescription": "Username input",
+        "locatorHint": "input[name='username']",
+        "value": "Admin"
+      },
+      {
+        "id": "s3",
+        "action": "fill",
+        "targetDescription": "Password input",
+        "locatorHint": "input[name='password']",
+        "value": "admin123"
+      },
+      {
+        "id": "s4",
+        "action": "tap",
+        "targetDescription": "Login button",
+        "locatorHint": "button[type='submit']"
+      },
+      {
+        "id": "s5",
+        "action": "waitForVisible",
+        "targetDescription": "Main menu - PIM visible",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s6",
+        "action": "tap",
+        "targetDescription": "Main menu - PIM",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s7",
+        "action": "tap",
+        "targetDescription": "PIM submenu - Add Employee",
+        "locatorHint": "a:has-text('Add Employee')"
+      },
+      {
+        "id": "s8",
+        "action": "waitForVisible",
+        "targetDescription": "Add Employee form - First Name",
+        "locatorHint": "input[name='firstName']"
+      },
+      {
+        "id": "s9",
+        "action": "fill",
+        "targetDescription": "First Name",
+        "locatorHint": "input[name='firstName']",
+        "value": "E2E_First_Only"
+      },
+      {
+        "id": "s10",
+        "action": "fill",
+        "targetDescription": "Last Name",
+        "locatorHint": "input[name='lastName']",
+        "value": "E2E_Last_Only"
+      },
+      {
+        "id": "s11",
+        "action": "tap",
+        "targetDescription": "Save button",
+        "locatorHint": "form button[type='submit']"
+      },
+      {
+        "id": "s12",
+        "action": "waitForVisible",
+        "targetDescription": "Success toast",
+        "locatorHint": ".oxd-toast"
+      },
+      {
+        "id": "s13",
+        "action": "assertContainsText",
+        "targetDescription": "Toast contains 'Success'",
+        "locatorHint": ".oxd-toast",
+        "assertion": "Success"
+      },
+      {
+        "id": "s14",
+        "action": "assertContainsText",
+        "targetDescription": "Toast contains 'Successfully Saved'",
+        "locatorHint": ".oxd-toast",
+        "assertion": "Successfully Saved"
+      },
+      {
+        "id": "s15",
+        "action": "waitForVisible",
+        "targetDescription": "Personal Details page heading",
+        "locatorHint": "h6:has-text('Personal Details')"
+      },
+      {
+        "id": "s16",
+        "action": "tap",
+        "targetDescription": "Main menu - PIM",
+        "locatorHint": "a:has-text('PIM')"
+      },
+      {
+        "id": "s17",
+        "action": "tap",
+        "targetDescription": "PIM submenu - Employee List",
+        "locatorHint": "a:has-text('Employee List')"
+      },
+      {
+        "id": "s18",
+        "action": "waitForVisible",
+        "targetDescription": "Employee List search panel",
+        "locatorHint": "button:has-text('Search')"
+      },
+      {
+        "id": "s19",
+        "action": "fill",
+        "targetDescription": "Employee Name search input",
+        "locatorHint": "input[placeholder='Type for hints...']",
+        "value": "E2E_First_Only E2E_Last_Only"
+      },
+      {
+        "id": "s20",
+        "action": "tap",
+        "targetDescription": "Search button",
+        "locatorHint": "button:has-text('Search')"
+      },
+      {
+        "id": "s21",
+        "action": "waitForVisible",
+        "targetDescription": "Results table",
+        "locatorHint": ".oxd-table"
+      },
+      {
+        "id": "s22",
+        "action": "assertContainsText",
+        "targetDescription": "Header column - Id",
+        "locatorHint": ".oxd-table-header",
+        "assertion": "Id"
+      },
+      {
+        "id": "s23",
+        "action": "assertContainsText",
+        "targetDescription": "Header column - First (& Middle) Name",
+        "locatorHint": ".oxd-table-header",
+        "assertion": "First (& Middle) Name"
+      },
+      {
+        "id": "s24",
+        "action": "assertContainsText",
+        "targetDescription": "Header column - Last Name",
+        "locatorHint": ".oxd-table-header",
+        "assertion": "Last Name"
+      },
+      {
+        "id": "s25",
+        "action": "assertContainsText",
+        "targetDescription": "Header column - Job Title",
+        "locatorHint": ".oxd-table-header",
+        "assertion": "Job Title"
+      },
+      {
+        "id": "s26",
+        "action": "assertContainsText",
+        "targetDescription": "Header column - Employment Status",
+        "locatorHint": ".oxd-table-header",
+        "assertion": "Employment Status"
+      },
+      {
+        "id": "s27",
+        "action": "assertCountGreaterThan",
+        "targetDescription": "At least 1 result row",
+        "locatorHint": ".oxd-table-body .oxd-table-card"
+      },
+      {
+        "id": "s28",
+        "action": "assertContainsText",
+        "targetDescription": "Row contains First Name",
+        "locatorHint": ".oxd-table-body",
+        "assertion": "E2E_First_Only"
+      },
+      {
+        "id": "s29",
+        "action": "assertContainsText",
+        "targetDescription": "Row contains Last Name",
+        "locatorHint": ".oxd-table-body",
+        "assertion": "E2E_Last_Only"
+      }
+    ],
+    "tags": [
+      "@e2e",
+      "@functional",
+      "@smoke",
+      "@regression"
+    ]
+  }
+}

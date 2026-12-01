@@ -1,0 +1,6 @@
+{
+  "id": "4676ca64-d348-4cd3-8041-61ee39a9f33c",
+  "title": "E2E — Claim: Submit Expense Claim with Receipt and Verify Status",
+  "content": "From Claim > My Claims, create a new claim by selecting an event type and currency, then add at least one expense item with amount, date, and an uploaded receipt file. Submit the claim and confirm a success toast or status indicator. Verify the claim appears in the list with status Pending Submission or Pending Approval as applicable.",
+  "createdAt": "2026-11-30T12:55:07.208Z"
+}

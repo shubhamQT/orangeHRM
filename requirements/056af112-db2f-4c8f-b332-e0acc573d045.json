@@ -1,0 +1,6 @@
+{
+  "id": "056af112-db2f-4c8f-b332-e0acc573d045",
+  "title": "E2E — Time: Create Weekly Timesheet, Submit, and Approve",
+  "content": "From Time > Timesheets > My Timesheets, create a new weekly timesheet if one does not exist for the current week. Add Project/Activity rows and enter daily hour values, then submit for approval. As a supervisor/approver, open the employee’s timesheet and approve it; verify the status transitions from Not Submitted/Pending to Approved.",
+  "createdAt": "2026-11-30T12:55:07.206Z"
+}

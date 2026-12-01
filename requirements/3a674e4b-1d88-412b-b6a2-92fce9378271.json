@@ -1,0 +1,6 @@
+{
+  "id": "3a674e4b-1d88-412b-b6a2-92fce9378271",
+  "title": "Login — E2E: Successful sign-in to Dashboard and logout",
+  "content": "From https://opensource-demo.orangehrmlive.com/web/index.php/auth/login, users can authenticate using the demo credentials shown on the page (Username: Admin, Password: admin123). On clicking the Login button, the application must navigate to the Dashboard screen where a visible page heading includes “Dashboard” and the top-right user menu displays the logged-in user’s name. From the Dashboard, selecting the user menu and choosing Logout must end the session and return the user to the login page (URL ending with /auth/login and the \"Login\" heading visible). After logout, using the browser Back button must not restore an authenticated Dashboard view (session should remain terminated).",
+  "createdAt": "2026-11-30T12:46:26.475Z"
+}

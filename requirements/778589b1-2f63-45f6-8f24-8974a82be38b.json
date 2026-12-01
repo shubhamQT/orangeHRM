@@ -1,0 +1,6 @@
+{
+  "id": "778589b1-2f63-45f6-8f24-8974a82be38b",
+  "title": "Login Page — Password visibility toggle",
+  "content": "The Password input includes an eye icon button that toggles password visibility. Clicking the toggle switches the field between obscured characters and readable text, and clicking it again returns the field to hidden. The toggle acts only on the Password field and does not affect the Username field.",
+  "createdAt": "2026-11-30T12:34:21.202Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "title": "E2E — PIM: Add Employee and Verify in List",
+  "content": "From PIM > Add Employee, enter First Name and Last Name (with optional Middle Name) and note the auto-suggested Employee Id. Save and confirm a success toast and redirection to the employee’s Personal Details page. Navigate to PIM > Employee List, search by the new Employee Id or name, and verify the record appears with expected columns (Id, First/Middle/Last Name, Job Title, Employment Status).",
+  "createdAt": "2026-11-30T12:55:07.088Z"
+}

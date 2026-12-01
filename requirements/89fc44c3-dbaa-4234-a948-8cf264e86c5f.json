@@ -1,0 +1,6 @@
+{
+  "id": "89fc44c3-dbaa-4234-a948-8cf264e86c5f",
+  "title": "E2E — Time: Punch In/Out and Verify Timesheet Entry",
+  "content": "From Time > Attendance > Punch In, record a Punch In with an optional note and verify the timestamp appears. Later, perform Punch Out and verify the total duration is calculated. Navigate to Time > Timesheets > My Timesheets to confirm the attendance entry is reflected for the day.",
+  "createdAt": "2026-11-30T12:55:07.205Z"
+}

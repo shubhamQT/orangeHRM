@@ -1,0 +1,6 @@
+{
+  "id": "83e7ea4a-939a-47de-813f-25bd4eaa568f",
+  "title": "Forgot Password — Navigation from Login",
+  "content": "The \"Forgot your password?\" link on the login page shall navigate in the same tab to the password reset route /web/index.php/auth/requestPasswordResetCode. The destination page loads successfully over HTTPS and displays the password reset UI, and the browser URL reflects the exact path. The link remains visibly styled as a hyperlink and is reachable via keyboard navigation.",
+  "createdAt": "2026-11-30T12:30:35.017Z"
+}

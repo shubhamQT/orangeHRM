@@ -1,1 +1,92 @@
-{}
+{
+  "addEmployeeFirstLastVerifySuccessToastAndRedirectThenSearchByFullNameAndVerifyTableColumnsAndRow": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstName": "E2E_First_Only",
+    "lastName": "E2E_Last_Only",
+    "employeeNameSearchInput": "E2E_First_Only E2E_Last_Only"
+  },
+  "addEmployeeWithMiddleNameAndVerifyItAppearsInFirstMiddleNameColumn": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstName": "Mia",
+    "middleName": "Q",
+    "lastName": "Carver",
+    "employeeNameSearchInput": "Mia Carver"
+  },
+  "addEmployeeWithCustomEmployeeIdAndFindByEmployeeIdInEmployeeList": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstName": "IdFirst",
+    "lastName": "IdLast",
+    "employeeIdFieldSetKnownValue": "EMP10001",
+    "employeeIdSearchInput": "EMP10001"
+  },
+  "searchByNameIsCaseInsensitiveAddThenSearchWithDifferentCasing": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstName": "CaseTest",
+    "lastName": "Person",
+    "employeeNameSearchInputDifferentCasing": "casetest person"
+  },
+  "addEmployeeWithSingleCharacterFirstAndLastNamesAndVerifyAppearsInList": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstName1Char": "A",
+    "lastName1Char": "B",
+    "employeeNameSearchInput": "A B"
+  },
+  "addEmployeeWithSpecialCharactersInNamesApostropheAndHyphenAndVerifyDisplayedCorrectly": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstNameWithApostrophe": "O'Connor",
+    "lastNameWithHyphen": "Smith-Jones",
+    "employeeNameSearchInput": "O'Connor Smith-Jones"
+  },
+  "addEmployeeWithAccentedInternationalCharactersInNamesAndVerifyDisplayedCorrectly": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstNameAccented": "José",
+    "lastNameAccented": "Chloë",
+    "employeeNameSearchInput": "José Chloë"
+  },
+  "addEmployeeWithLeadingTrailingSpacesInNamesAndVerifyTrimmingInList": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstNameWithSpaces": "Trim",
+    "lastNameWithSpaces": "Spaces",
+    "employeeNameSearchTrimmed": "Trim Spaces"
+  },
+  "addTwoEmployeesWithSameLastNameAndVerifyMultipleResultsAppearWhenSearchingByLastName": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstEmployeeFirstName": "Alpha",
+    "firstEmployeeLastNameShared": "SharedLast",
+    "secondEmployeeFirstName": "Beta",
+    "secondEmployeeLastNameShared": "SharedLast",
+    "employeeNameSearchByLastNameOnly": "SharedLast"
+  },
+  "validationErrorWhenFirstNameIsMissingOnAddEmployee": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "lastNameOnly": "NegLast"
+  },
+  "validationErrorWhenLastNameIsMissingOnAddEmployee": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "firstNameOnly": "NegFirst"
+  },
+  "validationErrorsWhenBothFirstAndLastNamesAreMissingOnAddEmployee": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123"
+  },
+  "validationErrorsForWhitespaceOnlyFirstLastNamesOnAddEmployee": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123"
+  },
+  "searchEmployeeListWithNonExistentEmployeeIdReturnsNoRecordsFound": {
+    "usernameInput": "Admin",
+    "passwordInput": "admin123",
+    "employeeIdSearchInput": "ZZZ999999"
+  }
+}

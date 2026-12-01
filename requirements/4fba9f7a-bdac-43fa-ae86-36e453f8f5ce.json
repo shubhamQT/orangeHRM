@@ -1,0 +1,6 @@
+{
+  "id": "4fba9f7a-bdac-43fa-ae86-36e453f8f5ce",
+  "title": "E2E — Leave: Approve Employee Leave from Leave List",
+  "content": "As an Admin/Approver, go to Leave > Leave List, filter for the employee and date range to locate a Pending Approval request. Open the request and approve it; confirm the status changes to Approved in the Leave List. Optionally, log in as the employee and verify the updated status under My Leave.",
+  "createdAt": "2026-11-30T12:55:07.216Z"
+}

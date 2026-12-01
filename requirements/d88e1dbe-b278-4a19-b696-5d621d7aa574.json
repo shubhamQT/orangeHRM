@@ -1,0 +1,6 @@
+{
+  "id": "d88e1dbe-b278-4a19-b696-5d621d7aa574",
+  "title": "E2E — Admin: Create System User and Verify Login",
+  "content": "From Admin > User Management > Users, add a new system user by selecting a role (ESS or Admin), linking to an existing employee, entering a unique username, and setting status to Enabled with a password that meets the form’s constraints. Save and confirm the user appears in the Users grid via search filters. Log out and log back in using the new user’s credentials to reach the Dashboard. Clean up by disabling or deleting the test user from the Users grid.",
+  "createdAt": "2026-11-30T12:55:07.087Z"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "405e526b-1ddc-4948-b36f-3b2d48328696",
+  "title": "E2E — My Info: Update Personal Details and Persist Across Refresh",
+  "content": "From My Info > Personal Details, click Edit and change non-required fields such as Nickname and Other Id, and select values for dropdowns like Marital Status. Save and confirm the success toast. Refresh the page and verify the updated values persist and are displayed in read-only mode.",
+  "createdAt": "2026-11-30T12:55:07.089Z"
+}

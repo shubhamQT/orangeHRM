@@ -1,0 +1,6 @@
+{
+  "id": "98fc064f-8855-4c24-9f06-ae5d1efa0c6e",
+  "title": "E2E — Buzz: Post to Feed and Verify Appears",
+  "content": "From Buzz, create a new post with text content (and optionally an image). Submit and verify the post appears at the top of the feed with your user avatar, timestamp, and the exact text. Interact by liking or commenting and confirm the counter increments accordingly.",
+  "createdAt": "2026-11-30T12:55:07.208Z"
+}

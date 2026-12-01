@@ -1,0 +1,1949 @@
+{
+  "id": "c4c84a35-02e1-4f2d-80a4-2852c4d4724e",
+  "requirementId": "35925e4a-0220-43da-a1d9-0195ac686aef",
+  "model": "gpt-5",
+  "createdAt": "2026-12-01T07:34:18.856Z",
+  "plan": {
+    "version": 1,
+    "suiteName": "PIM — Add Employee and Verify in List",
+    "cases": [
+      {
+        "id": "a1212e13-69c4-4da8-8bae-f4cec9cbe31a",
+        "title": "Add employee (First+Last), verify success toast and redirect, then search by full name and verify table columns and row",
+        "priority": "P0",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form - First Name",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name",
+            "locatorHint": "input[name='firstName']",
+            "value": "E2E_First_Only"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name",
+            "locatorHint": "input[name='lastName']",
+            "value": "E2E_Last_Only"
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "assertContainsText",
+            "targetDescription": "Toast contains 'Success'",
+            "locatorHint": ".oxd-toast",
+            "assertion": "Success"
+          },
+          {
+            "id": "s14",
+            "action": "assertContainsText",
+            "targetDescription": "Toast contains 'Successfully Saved'",
+            "locatorHint": ".oxd-toast",
+            "assertion": "Successfully Saved"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Personal Details page heading",
+            "locatorHint": "h6:has-text('Personal Details')"
+          },
+          {
+            "id": "s16",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s18",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s19",
+            "action": "fill",
+            "targetDescription": "Employee Name search input",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "E2E_First_Only E2E_Last_Only"
+          },
+          {
+            "id": "s20",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s21",
+            "action": "waitForVisible",
+            "targetDescription": "Results table",
+            "locatorHint": ".oxd-table"
+          },
+          {
+            "id": "s22",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - Id",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "Id"
+          },
+          {
+            "id": "s23",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - First (& Middle) Name",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "First (& Middle) Name"
+          },
+          {
+            "id": "s24",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - Last Name",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "Last Name"
+          },
+          {
+            "id": "s25",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - Job Title",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "Job Title"
+          },
+          {
+            "id": "s26",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - Employment Status",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "Employment Status"
+          },
+          {
+            "id": "s27",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "At least 1 result row",
+            "locatorHint": ".oxd-table-body .oxd-table-card"
+          },
+          {
+            "id": "s28",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains First Name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "E2E_First_Only"
+          },
+          {
+            "id": "s29",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains Last Name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "E2E_Last_Only"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@functional",
+          "@smoke",
+          "@regression"
+        ]
+      },
+      {
+        "id": "3a1edd01-306e-4d1c-b104-7c6c4aedaf7d",
+        "title": "Add employee with Middle Name and verify it appears in 'First (& Middle) Name' column",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name",
+            "locatorHint": "input[name='firstName']",
+            "value": "Mia"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Middle Name",
+            "locatorHint": "input[name='middleName']",
+            "value": "Q"
+          },
+          {
+            "id": "s11",
+            "action": "fill",
+            "targetDescription": "Last Name",
+            "locatorHint": "input[name='lastName']",
+            "value": "Carver"
+          },
+          {
+            "id": "s12",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s13",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s14",
+            "action": "assertContainsText",
+            "targetDescription": "Toast contains 'Success'",
+            "locatorHint": ".oxd-toast",
+            "assertion": "Success"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Personal Details page heading",
+            "locatorHint": "h6:has-text('Personal Details')"
+          },
+          {
+            "id": "s16",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s18",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s19",
+            "action": "fill",
+            "targetDescription": "Employee Name search input",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "Mia Carver"
+          },
+          {
+            "id": "s20",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s21",
+            "action": "waitForVisible",
+            "targetDescription": "Results table",
+            "locatorHint": ".oxd-table"
+          },
+          {
+            "id": "s22",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains 'Mia Q' in First (& Middle) Name column",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Mia Q"
+          },
+          {
+            "id": "s23",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains Last Name 'Carver'",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Carver"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "6585e7ee-77f3-46b6-b330-f536e2c74690",
+        "title": "Add employee with custom Employee Id and find by Employee Id in Employee List",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name",
+            "locatorHint": "input[name='firstName']",
+            "value": "IdFirst"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name",
+            "locatorHint": "input[name='lastName']",
+            "value": "IdLast"
+          },
+          {
+            "id": "s11",
+            "action": "clear",
+            "targetDescription": "Employee Id field - clear auto-suggested value",
+            "locatorHint": "input[name='employeeId']"
+          },
+          {
+            "id": "s12",
+            "action": "fill",
+            "targetDescription": "Employee Id field - set known value",
+            "locatorHint": "input[name='employeeId']",
+            "value": "EMP10001"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s14",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s15",
+            "action": "assertContainsText",
+            "targetDescription": "Toast contains 'Successfully Saved'",
+            "locatorHint": ".oxd-toast",
+            "assertion": "Successfully Saved"
+          },
+          {
+            "id": "s16",
+            "action": "waitForVisible",
+            "targetDescription": "Personal Details page heading",
+            "locatorHint": "h6:has-text('Personal Details')"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s18",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s19",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s20",
+            "action": "fill",
+            "targetDescription": "Employee Id search input",
+            "locatorHint": "form input[name='employeeId']",
+            "value": "EMP10001"
+          },
+          {
+            "id": "s21",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s22",
+            "action": "waitForVisible",
+            "targetDescription": "Results table",
+            "locatorHint": ".oxd-table"
+          },
+          {
+            "id": "s23",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains Employee Id",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "EMP10001"
+          },
+          {
+            "id": "s24",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains First Name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "IdFirst"
+          },
+          {
+            "id": "s25",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains Last Name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "IdLast"
+          },
+          {
+            "id": "s26",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - Job Title present",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "Job Title"
+          },
+          {
+            "id": "s27",
+            "action": "assertContainsText",
+            "targetDescription": "Header column - Employment Status present",
+            "locatorHint": ".oxd-table-header",
+            "assertion": "Employment Status"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@functional",
+          "@regression"
+        ]
+      },
+      {
+        "id": "bf603fe5-f5f7-4084-8610-e9f61ef1adc7",
+        "title": "Search by name is case-insensitive (add then search with different casing)",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name",
+            "locatorHint": "input[name='firstName']",
+            "value": "CaseTest"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name",
+            "locatorHint": "input[name='lastName']",
+            "value": "Person"
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s14",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s16",
+            "action": "fill",
+            "targetDescription": "Employee Name search input (different casing)",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "casetest person"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s18",
+            "action": "waitForVisible",
+            "targetDescription": "Results table",
+            "locatorHint": ".oxd-table"
+          },
+          {
+            "id": "s19",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "At least 1 result row",
+            "locatorHint": ".oxd-table-body .oxd-table-card"
+          },
+          {
+            "id": "s20",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains original-cased name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "CaseTest"
+          },
+          {
+            "id": "s21",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains last name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Person"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "1f5f47e5-9793-466c-8ff2-7909f7017314",
+        "title": "Add employee with single-character First and Last names and verify appears in list",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name (1 char)",
+            "locatorHint": "input[name='firstName']",
+            "value": "A"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name (1 char)",
+            "locatorHint": "input[name='lastName']",
+            "value": "B"
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s14",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s16",
+            "action": "fill",
+            "targetDescription": "Employee Name search input",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "A B"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s18",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains First Name 'A'",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "A"
+          },
+          {
+            "id": "s19",
+            "action": "assertContainsText",
+            "targetDescription": "Row contains Last Name 'B'",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "B"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5331fd1f-f1ae-43df-83ca-2f3eaff6019b",
+        "title": "Add employee with special characters in names (apostrophe and hyphen) and verify displayed correctly",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name with apostrophe",
+            "locatorHint": "input[name='firstName']",
+            "value": "O'Connor"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name with hyphen",
+            "locatorHint": "input[name='lastName']",
+            "value": "Smith-Jones"
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s14",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s16",
+            "action": "fill",
+            "targetDescription": "Employee Name search input",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "O'Connor Smith-Jones"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s18",
+            "action": "assertContainsText",
+            "targetDescription": "Row shows apostrophe correctly",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "O'Connor"
+          },
+          {
+            "id": "s19",
+            "action": "assertContainsText",
+            "targetDescription": "Row shows hyphen correctly",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Smith-Jones"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "ee3bab05-f62f-4f61-b5b1-28fa290fdbd4",
+        "title": "Add employee with accented/international characters in names and verify displayed correctly",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name accented",
+            "locatorHint": "input[name='firstName']",
+            "value": "José"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name accented",
+            "locatorHint": "input[name='lastName']",
+            "value": "Chloë"
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s14",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s16",
+            "action": "fill",
+            "targetDescription": "Employee Name search input",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "José Chloë"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s18",
+            "action": "assertContainsText",
+            "targetDescription": "Row shows First Name with accent",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "José"
+          },
+          {
+            "id": "s19",
+            "action": "assertContainsText",
+            "targetDescription": "Row shows Last Name with diaeresis",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Chloë"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "8a7cb96f-9088-4f42-92bf-04695b7144c4",
+        "title": "Add employee with leading/trailing spaces in names and verify trimming in list",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name with spaces",
+            "locatorHint": "input[name='firstName']",
+            "value": "  Trim  "
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name with spaces",
+            "locatorHint": "input[name='lastName']",
+            "value": "  Spaces  "
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s14",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s15",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s16",
+            "action": "fill",
+            "targetDescription": "Employee Name search (trimmed)",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "Trim Spaces"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s18",
+            "action": "assertContainsText",
+            "targetDescription": "Row shows trimmed First Name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Trim"
+          },
+          {
+            "id": "s19",
+            "action": "assertContainsText",
+            "targetDescription": "Row shows trimmed Last Name",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Spaces"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "d1f1fe70-e36a-490b-a047-c5cd02d55f3f",
+        "title": "Add two employees with same Last Name and verify multiple results appear when searching by last name",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Employee - First Name",
+            "locatorHint": "input[name='firstName']",
+            "value": "Alpha"
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "First Employee - Last Name (Shared)",
+            "locatorHint": "input[name='lastName']",
+            "value": "SharedLast"
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s13",
+            "action": "tap",
+            "targetDescription": "PIM > Add Employee (again)",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s14",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form again",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s15",
+            "action": "fill",
+            "targetDescription": "Second Employee - First Name",
+            "locatorHint": "input[name='firstName']",
+            "value": "Beta"
+          },
+          {
+            "id": "s16",
+            "action": "fill",
+            "targetDescription": "Second Employee - Last Name (Shared)",
+            "locatorHint": "input[name='lastName']",
+            "value": "SharedLast"
+          },
+          {
+            "id": "s17",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s18",
+            "action": "waitForVisible",
+            "targetDescription": "Success toast",
+            "locatorHint": ".oxd-toast"
+          },
+          {
+            "id": "s19",
+            "action": "tap",
+            "targetDescription": "PIM > Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s20",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s21",
+            "action": "fill",
+            "targetDescription": "Employee Name search (by last name only)",
+            "locatorHint": "input[placeholder='Type for hints...']",
+            "value": "SharedLast"
+          },
+          {
+            "id": "s22",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s23",
+            "action": "waitForVisible",
+            "targetDescription": "Results table",
+            "locatorHint": ".oxd-table"
+          },
+          {
+            "id": "s24",
+            "action": "assertCountGreaterThan",
+            "targetDescription": "At least 2 rows with SharedLast",
+            "locatorHint": ".oxd-table-body .oxd-table-card"
+          },
+          {
+            "id": "s25",
+            "action": "assertContainsText",
+            "targetDescription": "Results include Alpha SharedLast",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Alpha"
+          },
+          {
+            "id": "s26",
+            "action": "assertContainsText",
+            "targetDescription": "Results include Beta SharedLast",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "Beta"
+          }
+        ],
+        "tags": [
+          "@e2e",
+          "@regression"
+        ]
+      },
+      {
+        "id": "2b392dce-7c00-430c-8378-16c28d5ae92d",
+        "title": "Validation error when First Name is missing on Add Employee",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='lastName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "Last Name only",
+            "locatorHint": "input[name='lastName']",
+            "value": "NegLast"
+          },
+          {
+            "id": "s10",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s11",
+            "action": "assertContainsText",
+            "targetDescription": "First Name required validation",
+            "locatorHint": "form .oxd-input-field-error-message",
+            "assertion": "Required"
+          },
+          {
+            "id": "s12",
+            "action": "assertHidden",
+            "targetDescription": "Personal Details heading not visible",
+            "locatorHint": "h6:has-text('Personal Details')"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "8a1870f5-8349-4ac1-850b-d8c110df44a3",
+        "title": "Validation error when Last Name is missing on Add Employee",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name only",
+            "locatorHint": "input[name='firstName']",
+            "value": "NegFirst"
+          },
+          {
+            "id": "s10",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s11",
+            "action": "assertContainsText",
+            "targetDescription": "Last Name required validation",
+            "locatorHint": "form .oxd-input-field-error-message",
+            "assertion": "Required"
+          },
+          {
+            "id": "s12",
+            "action": "assertHidden",
+            "targetDescription": "Personal Details heading not visible",
+            "locatorHint": "h6:has-text('Personal Details')"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "e90a4d93-5ff2-4769-a9f6-b849cfa98959",
+        "title": "Validation errors when both First and Last Names are missing on Add Employee",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s10",
+            "action": "assertContainsText",
+            "targetDescription": "First Name required validation",
+            "locatorHint": "form .oxd-input-field-error-message",
+            "assertion": "Required"
+          },
+          {
+            "id": "s11",
+            "action": "assertContainsText",
+            "targetDescription": "Last Name required validation",
+            "locatorHint": "form .oxd-input-field-error-message",
+            "assertion": "Required"
+          },
+          {
+            "id": "s12",
+            "action": "assertHidden",
+            "targetDescription": "Personal Details heading not visible",
+            "locatorHint": "h6:has-text('Personal Details')"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "eb2596d5-df3a-44bc-9c39-eb1cacfd1a65",
+        "title": "Validation errors for whitespace-only First/Last Names on Add Employee",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Add Employee",
+            "locatorHint": "a:has-text('Add Employee')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Add Employee form",
+            "locatorHint": "input[name='firstName']"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "First Name (spaces only)",
+            "locatorHint": "input[name='firstName']",
+            "value": "   "
+          },
+          {
+            "id": "s10",
+            "action": "fill",
+            "targetDescription": "Last Name (spaces only)",
+            "locatorHint": "input[name='lastName']",
+            "value": "   "
+          },
+          {
+            "id": "s11",
+            "action": "tap",
+            "targetDescription": "Save button",
+            "locatorHint": "form button[type='submit']"
+          },
+          {
+            "id": "s12",
+            "action": "assertContainsText",
+            "targetDescription": "Validation message shown",
+            "locatorHint": "form .oxd-input-field-error-message",
+            "assertion": "Required"
+          },
+          {
+            "id": "s13",
+            "action": "assertHidden",
+            "targetDescription": "Personal Details heading not visible",
+            "locatorHint": "h6:has-text('Personal Details')"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@edgecase",
+          "@regression"
+        ]
+      },
+      {
+        "id": "5a8565bc-fc2b-4daa-8964-dfd8fd663433",
+        "title": "Search Employee List with non-existent Employee Id returns 'No Records Found'",
+        "priority": "P2",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Open login page",
+            "value": "https://hrm.example.com/auth/login"
+          },
+          {
+            "id": "s2",
+            "action": "fill",
+            "targetDescription": "Username input",
+            "locatorHint": "input[name='username']",
+            "value": "Admin"
+          },
+          {
+            "id": "s3",
+            "action": "fill",
+            "targetDescription": "Password input",
+            "locatorHint": "input[name='password']",
+            "value": "admin123"
+          },
+          {
+            "id": "s4",
+            "action": "tap",
+            "targetDescription": "Login button",
+            "locatorHint": "button[type='submit']"
+          },
+          {
+            "id": "s5",
+            "action": "waitForVisible",
+            "targetDescription": "Main menu - PIM visible",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s6",
+            "action": "tap",
+            "targetDescription": "Main menu - PIM",
+            "locatorHint": "a:has-text('PIM')"
+          },
+          {
+            "id": "s7",
+            "action": "tap",
+            "targetDescription": "PIM submenu - Employee List",
+            "locatorHint": "a:has-text('Employee List')"
+          },
+          {
+            "id": "s8",
+            "action": "waitForVisible",
+            "targetDescription": "Employee List search panel",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s9",
+            "action": "fill",
+            "targetDescription": "Employee Id search input",
+            "locatorHint": "form input[name='employeeId']",
+            "value": "ZZZ999999"
+          },
+          {
+            "id": "s10",
+            "action": "tap",
+            "targetDescription": "Search button",
+            "locatorHint": "button:has-text('Search')"
+          },
+          {
+            "id": "s11",
+            "action": "waitForVisible",
+            "targetDescription": "Table body",
+            "locatorHint": ".oxd-table-body"
+          },
+          {
+            "id": "s12",
+            "action": "assertContainsText",
+            "targetDescription": "No Records Found message",
+            "locatorHint": ".oxd-table-body",
+            "assertion": "No Records Found"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      },
+      {
+        "id": "885bb9a4-ef2b-48f9-ad92-597a58b9562d",
+        "title": "Unauthorised user is redirected to Login when accessing Add Employee directly",
+        "priority": "P1",
+        "platforms": [
+          "chrome"
+        ],
+        "preconditions": [],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "openUrl",
+            "targetDescription": "Directly open Add Employee URL without login",
+            "value": "https://hrm.example.com/pim/addEmployee"
+          },
+          {
+            "id": "s2",
+            "action": "waitForVisible",
+            "targetDescription": "Login username input visible",
+            "locatorHint": "input[name='username']"
+          },
+          {
+            "id": "s3",
+            "action": "assertVisible",
+            "targetDescription": "Password input visible",
+            "locatorHint": "input[name='password']"
+          },
+          {
+            "id": "s4",
+            "action": "assertVisible",
+            "targetDescription": "Login button visible",
+            "locatorHint": "button[type='submit']"
+          }
+        ],
+        "tags": [
+          "@negative",
+          "@regression"
+        ]
+      }
+    ]
+  }
+}

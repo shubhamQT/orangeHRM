@@ -1,0 +1,6 @@
+{
+  "id": "a546fb16-ebad-4518-9c84-3835f99c0469",
+  "title": "E2E — Leave: Apply Leave and Verify in My Leave",
+  "content": "From Leave > Apply, select a Leave Type, choose a From and To date (including a partial-day option if present), and add an optional comment. Submit and confirm a success toast. Navigate to Leave > My Leave, filter by date range to include the request, and verify the entry is listed with status Pending Approval and correct date(s) and type.",
+  "createdAt": "2026-11-30T12:55:07.204Z"
+}

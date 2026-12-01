@@ -1,0 +1,6 @@
+{
+  "id": "be6b7014-1b5e-4140-a920-78bc80ed2dcd",
+  "title": "E2E — Recruitment: Create Vacancy, Add Candidate, Schedule Interview",
+  "content": "From Recruitment > Vacancies, create a new vacancy by choosing a Job Title, entering a Vacancy Name, and assigning a Hiring Manager and number of positions. Then from Recruitment > Candidates, add a new candidate linked to the vacancy, attach a resume, and save. Progress the candidate through Shortlist to Schedule Interview, verifying each status transition and that interview details are saved.",
+  "createdAt": "2026-11-30T12:55:07.187Z"
+}
