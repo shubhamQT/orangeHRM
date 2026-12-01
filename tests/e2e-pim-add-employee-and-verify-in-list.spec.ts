@@ -2,6 +2,10 @@ import { test, expect } from '@support/fixtures';
 import env from '@support/env';
 import testData from '@testdata/test-data.json';
 
+env.baseUrl = 'https://opensource-demo.orangehrmlive.com/web/index.php';
+env.username = 'Admin';
+env.password = 'admin123';
+
 test('Add employee (First+Last), verify success toast and redirect, then search by full name and verify table columns and row', { tag: ["@e2e","@functional","@smoke","@regression","@P0","@case-a1212e13-69c4-4da8-8bae-f4cec9cbe31a"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
     await page.goto(`${env.baseUrl}/auth/login`);
