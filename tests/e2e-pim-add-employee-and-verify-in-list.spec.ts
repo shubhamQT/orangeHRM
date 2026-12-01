@@ -4,7 +4,7 @@ import testData from '@testdata/test-data.json';
 
 test('Add employee (First+Last), verify success toast and redirect, then search by full name and verify table columns and row', { tag: ["@e2e","@functional","@smoke","@regression","@P0","@case-a1212e13-69c4-4da8-8bae-f4cec9cbe31a"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -94,7 +94,7 @@ test('Add employee (First+Last), verify success toast and redirect, then search 
 
 test("Add employee with Middle Name and verify it appears in 'First (& Middle) Name' column", { tag: ["@e2e","@functional","@regression","@P1","@case-3a1edd01-306e-4d1c-b104-7c6c4aedaf7d"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -166,7 +166,7 @@ test("Add employee with Middle Name and verify it appears in 'First (& Middle) N
 
 test('Add employee with custom Employee Id and find by Employee Id in Employee List', { tag: ["@e2e","@functional","@regression","@P1","@case-6585e7ee-77f3-46b6-b330-f536e2c74690"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -250,7 +250,7 @@ test('Add employee with custom Employee Id and find by Employee Id in Employee L
 
 test('Search by name is case-insensitive (add then search with different casing)', { tag: ["@e2e","@edgecase","@regression","@P2","@case-bf603fe5-f5f7-4084-8610-e9f61ef1adc7"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -316,7 +316,7 @@ test('Search by name is case-insensitive (add then search with different casing)
 
 test('Add employee with single-character First and Last names and verify appears in list', { tag: ["@e2e","@edgecase","@regression","@P2","@case-1f5f47e5-9793-466c-8ff2-7909f7017314"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -376,7 +376,7 @@ test('Add employee with single-character First and Last names and verify appears
 
 test("Add employee with special characters in names (apostrophe and hyphen) and verify displayed correctly", { tag: ["@e2e","@edgecase","@regression","@P2","@case-5331fd1f-f1ae-43df-83ca-2f3eaff6019b"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -436,7 +436,7 @@ test("Add employee with special characters in names (apostrophe and hyphen) and 
 
 test('Add employee with accented/international characters in names and verify displayed correctly', { tag: ["@e2e","@edgecase","@regression","@P2","@case-ee3bab05-f62f-4f61-b5b1-28fa290fdbd4"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -496,7 +496,7 @@ test('Add employee with accented/international characters in names and verify di
 
 test('Add employee with leading/trailing spaces in names and verify trimming in list', { tag: ["@e2e","@edgecase","@regression","@P2","@case-8a7cb96f-9088-4f42-92bf-04695b7144c4"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -556,7 +556,7 @@ test('Add employee with leading/trailing spaces in names and verify trimming in 
 
 test('Add two employees with same Last Name and verify multiple results appear when searching by last name', { tag: ["@e2e","@regression","@P2","@case-d1f1fe70-e36a-490b-a047-c5cd02d55f3f"] }, async ({ page, loginPage, commonPage, addEmployeePage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -637,7 +637,7 @@ test('Add two employees with same Last Name and verify multiple results appear w
 
 test('Validation error when First Name is missing on Add Employee', { tag: ["@negative","@regression","@P1","@case-2b392dce-7c00-430c-8378-16c28d5ae92d"] }, async ({ page, loginPage, commonPage, addEmployeePage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -676,7 +676,7 @@ test('Validation error when First Name is missing on Add Employee', { tag: ["@ne
 
 test('Validation error when Last Name is missing on Add Employee', { tag: ["@negative","@regression","@P1","@case-8a1870f5-8349-4ac1-850b-d8c110df44a3"] }, async ({ page, loginPage, commonPage, addEmployeePage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -715,7 +715,7 @@ test('Validation error when Last Name is missing on Add Employee', { tag: ["@neg
 
 test('Validation errors when both First and Last Names are missing on Add Employee', { tag: ["@negative","@regression","@P1","@case-e90a4d93-5ff2-4769-a9f6-b849cfa98959"] }, async ({ page, loginPage, commonPage, addEmployeePage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -754,7 +754,7 @@ test('Validation errors when both First and Last Names are missing on Add Employ
 
 test('Validation errors for whitespace-only First/Last Names on Add Employee', { tag: ["@negative","@edgecase","@regression","@P2","@case-eb2596d5-df3a-44bc-9c39-eb1cacfd1a65"] }, async ({ page, loginPage, commonPage, addEmployeePage, personalDetailsPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -796,7 +796,7 @@ test('Validation errors for whitespace-only First/Last Names on Add Employee', {
 
 test("Search Employee List with non-existent Employee Id returns 'No Records Found'", { tag: ["@negative","@regression","@P2","@case-5a8565bc-fc2b-4daa-8964-dfd8fd663433"] }, async ({ page, loginPage, commonPage, employeeListPage }) => {
   await test.step('Open — Open login page', async () => {
-    await page.goto('https://hrm.example.com/auth/login');
+    await page.goto(`${env.baseUrl}/auth/login`);
   });
   await test.step('Fill — Username input', async () => {
     await loginPage.fillUsername(env.username as string);
@@ -835,7 +835,7 @@ test("Search Employee List with non-existent Employee Id returns 'No Records Fou
 
 test('Unauthorised user is redirected to Login when accessing Add Employee directly', { tag: ["@negative","@regression","@P1","@case-885bb9a4-ef2b-48f9-ad92-597a58b9562d"] }, async ({ page, loginPage }) => {
   await test.step('Open — Directly open Add Employee URL without login', async () => {
-    await page.goto('https://hrm.example.com/pim/addEmployee');
+    await page.goto(`${env.baseUrl}/pim/addEmployee`);
   });
   await test.step('Assert visible — Login username input visible', async () => {
     await loginPage.expectUsernameVisible();
